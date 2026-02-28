@@ -1,0 +1,214 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+.btu1 {
+  width: 100%;
+  height: 58px;
+  border-radius: 10px;
+  background-color: #feb100;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+.btu1:hover {
+  background-color: #ffbb00;
+}
+.btu2 {
+  width: 50%;
+  height: 48px;
+  border-radius: 10px;
+  background-color: #ebebeb;
+  color: black;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+.btu2:hover {
+  background-color: #ffbb00;
+}
+.lunch-page {
+  height: 100vh;
+  width: 100vw;
+  background-color: #fafafa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+}
+.lunch-page-parts {
+  height: 100%;
+  width: 45%;
+  border-radius: 40px;
+  /* background-color: aquamarine; */
+}
+#lunch-page-left-part {
+  padding: 30px;
+  background-image: url(./20250802_2119_Abstract\ Neural\ Symphony_simple_compose_01k1ns9jmcehqbgfcg9ypjg4qj.png);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-color: #060606;
+  font-family: "Lexend Deca";
+  color: white;
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  /* line-height: 44px; */
+}
+
+#lunch-page-right-part {
+  border: 2px solid #e6e5e5;
+  position: relative;
+  flex-direction: column;
+  font-family: "Lexend Deca";
+}
+#inner-lunch-page-right {
+  /* background-color: red; */
+  height: 290px;
+  width: 400px;
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* position: relative; */
+}
+#inner-lunch-page-right h1 {
+  font-size: 40px;
+  font-weight: 600;
+  color: #060606;
+  text-align: left;
+}
+#inner-lunch-page-right p {
+  font-size: 16px;
+  font-weight: 400;
+  color: #060606;
+  text-align: left;
+}
+
+.account {
+  font-size: 14px;
+  font-weight: 400;
+  color: #060606;
+  width: 100%;
+  margin-top: 16px;
+  text-align: center;
+}
+.account-link {
+  text-decoration: none;
+  color: #060606;
+}
+#sign-in {
+  height: 430px;
+  width: 400px;
+  /* background-color: red; */
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  position: absolute;
+  top: 150%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+#sign-in h1 {
+  font-size: 40px;
+  font-weight: 600;
+  color: #060606;
+  text-align: left;
+  font-family: "Lexend Deca";
+  margin-bottom: 12px;
+}
+#sign-in form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#sign-in form #name {
+  display: flex;
+  gap: 12px;
+}
+
+#sign-in form input {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid #e6e5e5;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 400;
+}
+#sign-in form input:focus {
+  outline: none;
+}
+#password-show {
+  position: relative;
+}
+#password-show svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.or {
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+}
+.or h5 {
+  font-size: 16px;
+  font-weight: 400;
+  color: #060606;
+  text-align: center;
+  font-family: "Lexend Deca";
+  position: relative;
+  z-index: 1;
+  height: 20px;
+  width: 20px;
+  background-color: white;
+}
+.or h5::before {
+  content: "";
+  width: 300px;
+  height: 1px;
+  background-color: #e6e5e5;
+  display: inline-block;
+  position: absolute;
+  transform: translate(-50%, 0);
+  top: 50%;
+  z-index: -1;
+}
+#other-sign-in-or-up-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+#sign-in .account {
+  margin-top: 16px;
+}

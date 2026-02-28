@@ -1,0 +1,561 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: "Lexend Deca";
+  overflow: hidden;
+  position: relative;
+  background-color: #f4f4f4;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+main {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  padding: 20px;
+}
+/* search bar start from here  */
+
+.form button {
+  border: none;
+  background: none;
+  color: #8b8ba7;
+}
+/* styling of whole input container */
+.form {
+  --timing: 0.3s;
+  --width-of-input: 200px;
+  --height-of-input: 40px;
+  --border-height: 2px;
+  --input-bg: #f3eded8c;
+  --border-color: #ffd43b;
+  --border-radius: 30px;
+  --after-border-radius: 1px;
+  position: relative;
+  width: 80%;
+  height: var(--height-of-input);
+  display: flex;
+  align-items: center;
+  padding-inline: 0.8em;
+  border-radius: var(--border-radius);
+  transition: border-radius 0.5s ease;
+  background: var(--input-bg, #fff);
+}
+/* styling of Input */
+.input {
+  font-size: 0.9rem;
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  padding-inline: 0.5em;
+  padding-block: 0.7em;
+  border: none;
+}
+.textarea {
+  font-size: 0.9rem;
+  /* background-color: red; */
+  width: 80%;
+  height: 200px;
+  border-radius: 10px;
+  padding-inline: 0.5em;
+  padding-block: 0.7em;
+  border: none;
+  resize: none;
+}
+textarea:not(:placeholder-shown) ~ .reset {
+  opacity: 1;
+  visibility: visible;
+  background-color: none;
+}
+textarea:focus {
+  outline: none;
+}
+/* styling of animated border */
+.form:before {
+  content: "";
+  position: absolute;
+  background: var(--border-color);
+  transform: scaleX(0);
+  transform-origin: center;
+  width: 100%;
+  height: var(--border-height);
+  left: 0;
+  bottom: 0;
+  border-radius: 1px;
+  transition: transform var(--timing) ease;
+}
+/* Hover on Input */
+.form:focus-within {
+  border-radius: var(--after-border-radius);
+}
+
+input:focus {
+  outline: none;
+}
+
+/* here is code of animated border */
+.form:focus-within:before {
+  transform: scale(1);
+}
+/* styling of close button */
+/* == you can click the close button to remove text == */
+.reset {
+  border: none;
+  background: none;
+  opacity: 0;
+  visibility: hidden;
+  background-color: none;
+}
+/* close button shown when typing */
+input:not(:placeholder-shown) ~ .reset {
+  opacity: 1;
+  visibility: visible;
+  background-color: none;
+}
+
+/* sizing svg icons */
+.form svg {
+  width: 17px;
+  margin-top: 3px;
+}
+
+/* search bar end from here  */
+
+/* meun css start from here */
+menu {
+  background-color: #fff;
+  width: 25%;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+}
+/* meun up */
+#menu-up {
+  margin-top: 20px;
+  width: 100%;
+  height: 33%;
+  /* background-color: rebeccapurple; */
+}
+.menu-up-child {
+  width: 100%;
+  height: 35px;
+}
+.menu-up-child:nth-child(1) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  font-size: 15 px;
+  font-family: "Lexend Deca";
+}
+
+.menu-up-child:nth-child(2) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Lexend Deca";
+  margin-top: 20px;
+}
+
+.menu-up-child:nth-child(3) {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 20px;
+  padding: 0 32px;
+  font-family: 100;
+  font-size: 9px;
+  margin-top: 20px;
+  font-family: "Lexend Deca";
+  cursor: pointer;
+}
+.menu-up-child:nth-child(4) {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 22px;
+  padding: 0 30px;
+  font-family: 100;
+  font-size: 9px;
+  margin-top: 5px;
+  font-family: "Lexend Deca";
+  cursor: pointer;
+}
+/* meun center */
+#meun-center {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  text-align: left;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 0 10px;
+  font-size: 0.8rem;
+}
+#meun-center::-webkit-scrollbar {
+  display: block;
+}
+.inner-meun-center {
+  height: auto;
+  width: 100%;
+  display: flex; /* or grid */
+  align-items: center;
+  gap: 12px;
+  padding: 10px 30px;
+  border-bottom: 1px solid #d4cfcf;
+  cursor: pointer;
+  word-wrap: break-word;
+  /* background-color: red; */
+}
+.inner-meun-center h3 {
+  flex: 1; /* take remaining space */
+  min-width: 0; /* <-- critical for flex/grid so text can shrink/wrap */
+  white-space: normal;
+  overflow-wrap: anywhere; /* most reliable for very long words/URLs */
+  word-break: break-word; /* extra safety */
+  hyphens: auto;
+}
+.inner-meun-center:hover {
+  background-color: #ebebeb;
+}
+.inner-meun-center h3::first-letter {
+  text-transform: uppercase;
+}
+/* meun-down scroll bar */
+#meun-center::-webkit-scrollbar {
+  width: 10px;
+}
+#meun-center::-webkit-scrollbar-track {
+  background: #f4f4f4;
+  border-radius: 8px;
+}
+#meun-center::-webkit-scrollbar-thumb {
+  background: #ffd43b;
+  border-radius: 8px;
+  border: 2px solid #f4f4f4;
+}
+#meun-center::-webkit-scrollbar-thumb:hover {
+  background: #ffc21e;
+}
+
+/* meun-down scroll bar */
+
+/* meun down  */
+#menu-down {
+  width: 100%;
+  height: 128px;
+}
+.menu-down-child {
+  width: 100%;
+  height: 50px;
+}
+.menu-down-child:nth-child(1) {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 18px;
+  padding: 0 30px;
+  font-family: 100;
+  font-size: 9px;
+  margin-top: 5px;
+  font-family: "Lexend Deca";
+  cursor: pointer;
+}
+.menu-down-child:nth-child(2) {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 18px;
+  padding: 0 28px;
+  font-family: 100;
+  font-size: 9px;
+  margin-top: 5px;
+  font-family: "Lexend Deca";
+  cursor: pointer;
+}
+.menu-down-child:hover,
+.menu-up-child:nth-child(3):hover,
+.menu-up-child:nth-child(4):hover {
+  background-color: #ebebeb;
+}
+/* meun css end from here */
+
+/* section css start from here */
+section {
+  height: 100%;
+  width: 75%;
+  border-radius: 30px;
+  margin-left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 10px;
+}
+/* inner section */
+.section-in {
+  height: 90%;
+  width: 100%;
+  padding: 20px 30px;
+  display: flex;
+  align-items: start;
+  justify-content: start;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  background-color: #fff;
+  border-radius: 50px;
+}
+.section-in h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+}
+.task-detail-text {
+  font-size: 1.2rem;
+  width: 100%;
+  height: auto;
+  overflow: scroll;
+}
+.due-date {
+  font-size: 0.8rem;
+}
+/* delete button */
+.delete-button {
+  font-weight: bold;
+  color: white;
+  border-radius: 2rem;
+  cursor: pointer;
+  width: 20%;
+  height: 42.66px;
+  border: none;
+  background-color: #ee1700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  bottom: 10px;
+  right: 100px;
+  font-size: 1rem;
+}
+
+.delete-button .span-mother {
+  display: flex;
+  overflow: hidden;
+}
+
+.delete-button:hover .span-mother {
+  position: absolute;
+}
+
+.delete-button:hover .span-mother span {
+  transform: translateY(1.2em);
+}
+
+.delete-button .span-mother span:nth-child(1) {
+  transition: 0.2s;
+}
+
+.delete-button .span-mother span:nth-child(2) {
+  transition: 0.3s;
+}
+
+.delete-button .span-mother span:nth-child(3) {
+  transition: 0.4s;
+}
+
+.delete-button .span-mother span:nth-child(4) {
+  transition: 0.5s;
+}
+
+.delete-button .span-mother span:nth-child(5) {
+  transition: 0.6s;
+}
+
+.delete-button .span-mother span:nth-child(6) {
+  transition: 0.7s;
+}
+
+.delete-button .span-mother2 {
+  display: flex;
+  position: absolute;
+  overflow: hidden;
+}
+
+.delete-button .span-mother2 span {
+  transform: translateY(-1.2em);
+}
+
+.delete-button:hover .span-mother2 span {
+  transform: translateY(0);
+}
+
+.delete-button .span-mother2 span {
+  transition: 0.2s;
+}
+
+.delete-button .span-mother2 span:nth-child(2) {
+  transition: 0.3s;
+}
+
+.delete-button .span-mother2 span:nth-child(3) {
+  transition: 0.4s;
+}
+
+.delete-button .span-mother2 span:nth-child(4) {
+  transition: 0.5s;
+}
+
+.delete-button .span-mother2 span:nth-child(5) {
+  transition: 0.6s;
+}
+
+.delete-button .span-mother2 span:nth-child(6) {
+  transition: 0.7s;
+}
+
+/* add new task */
+.add-new-task {
+  height: 10%;
+  width: 30%;
+  outline: none;
+  cursor: pointer;
+  border: none;
+  padding: 0.9rem 2rem;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  position: relative;
+  display: inline-block;
+  letter-spacing: 0.05rem;
+  font-weight: 700;
+  font-size: 17px;
+  border-radius: 500px;
+  overflow: hidden;
+  background: #ffd43b;
+  z-index: 0;
+  margin-bottom: 20px;
+}
+
+.add-new-task span {
+  color: #36454f;
+  position: relative;
+  z-index: 10;
+  transition: color 0.4s;
+}
+
+.add-new-task:hover span {
+  color: black;
+}
+
+.add-new-task::before,
+.add-new-task::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.add-new-task::before {
+  content: "";
+  background: #ffff;
+  width: 120%;
+  left: -10%;
+  transform: skew(30deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+}
+
+.add-new-task:hover::before {
+  transform: translate3d(100%, 0, 0);
+}
+
+/* section css end from here */
+
+/* add new task from strat from here */
+.add-task-form {
+  height: 70vh;
+  width: 30vw;
+  background-color: #f4f4f4;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 2;
+}
+#task-detail-area {
+  height: 40%;
+  width: 80%;
+  border-radius: 20px;
+  padding: 10px 20px;
+  resize: none;
+  border: none;
+}
+.close-add-task-form {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  cursor: pointer;
+}
+/* From Uiverse.io by felipesntr */
+.add {
+  border: 2px solid #ffd43f;
+  background-color: #ffd43f;
+  border-radius: 0.9em;
+  cursor: pointer;
+  padding: 0.8em 1.2em 0.8em 1em;
+  transition: all ease-in-out 0.2s;
+  font-size: 16px;
+}
+
+.add span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: 600;
+  gap: 10px;
+}
+
+.add:hover {
+  background-color: #e9c545;
+}
+#date {
+  height: 35px;
+  width: 80%;
+  border-radius: 50px;
+  border: none;
+  padding: 0 20px;
+}
+/* add new task from end from here */
+
+.blur-back {
+  height: 100vh;
+  width: 100vw;
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: absolute;
+  z-index: 1;
+  display: none;
+}
